@@ -1,6 +1,6 @@
 ### General
-- [Installing](Installing)
-- [Creating a tree](Creating-a-tree)
+[Installing](Installing)
+[Creating a tree](Creating-a-tree)
 
 ### Events
 
