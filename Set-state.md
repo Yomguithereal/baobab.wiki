@@ -11,14 +11,18 @@ var store = new Baobab({
   }
 });
 
-// EDIT (universal)
+/*
+ * EDIT (universal)
+ */
 store.select('todos', 'items').edit([{title: 'foo'}]); 
 
 store.select('todos', 'isLoading').edit(true);
 
 store.select('user').edit({name: 'Lars', age: 31});
 
-// APPLY (universal)
+/*
+ * APPLY (universal)
+ */
 store.select('todos', 'items').apply(function (items) {
   return items.concat({title: 'foo'});
 });
@@ -32,16 +36,24 @@ store.select('user').apply(function (user) {
   return user;
 });
 
-// SET (objects)
+/*
+ * SET (objects)
+ */
 store.select('todos').set('isLoading', true);
 
-// MERGE (objects)
+/*
+ * MERGE (objects)
+ */
 store.select('user').merge({ age: 30, likes: 'apples'});
 
-// PUSH (arrays)
+/*
+ * PUSH (arrays)
+ */
 store.select('todos', 'items').push({title: 'foo'});
 
-// UNSHIFT (arrays)
+/*
+ * UNSHIFT (arrays)
+ */
 store.select('todos', 'items').unshift({title: 'bar'});
 
 ```
