@@ -2,12 +2,6 @@ Making changes to your applications can often be a daunting task. Especially cha
 
 But lets take a look at the previous example, where we had our **addTodo** function. We have decided to trigger a notification whenever a todo is added successfully or an error occurs. This means that our "addTodo" event has two different jobs. Lets see how we would scale this.
 
-In addition to the three basic concepts, **Storage**, **Event hub** and **Components**, you will need business logic. This is the part that controls the state of your application. The business logic can listen to events triggered by components and it can reach into the storage to change the state.
-
-Let us imagine we want to add new todos. When doing so we want to post them to the server and control the, pending, success and error of that operation.
-
-We do not want to add this logic in our **addTodo** function, because that is not its job. What we want to do is to get a good overview of what actually happens when the event triggers.
-
 *main.js*
 ```js
 var React = require('react');
