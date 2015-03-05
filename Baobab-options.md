@@ -1,4 +1,4 @@
-For optimized rendering "out of the box" set two options to your storage.
+For optimized rendering "out of the box" set two options to your tree.
 
 ```js
 var Baobab = require('baobab');
