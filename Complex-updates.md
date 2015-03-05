@@ -1,3 +1,27 @@
+### Chaining
+If one updates depends on an other update you can chain those updates together
+```js
+var Baobab = require('baobab');
+
+var store = new Baobab({
+  nextId: 0
+});
+
+var updateNextId = function(id) {
+  return id + 1;
+};
+
+var nextId = store.select('nextId');
+
+// On update event this will produce 1
+nextId.apply(updateNextId);
+nextId.apply(updateNextId);
+
+// On update event this will produce 2
+nextId.chain(updateNextId).chain(updateNextId);
+```
+
+### Update
 
 If you ever need to specify complex updates without resetting the whole subtree you are acting on, for readability or performance reasons, you remain free to use **Baobab**'s internal update specifications.
 
