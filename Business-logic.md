@@ -37,8 +37,8 @@ var addTodo = function (title) {
   })
   .success(function (todoId) {
     todoCursor.merge({
-      id: todoId,
-      isPending: false
+      isPending: false,
+      id: todoId
     });
   })
   .error(function (error) {
