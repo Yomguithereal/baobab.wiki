@@ -13,7 +13,7 @@ module.exports = store;
 ```
 
 ### The event hub
-It is suggested that you emmet as event hub, as that is what Baobab uses. Less dependencies for your app.
+It is suggested that you use emmet as event hub, as that is what Baobab uses. Less dependencies for your app.
 
 *events.js*
 ```js
