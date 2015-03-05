@@ -4,6 +4,7 @@
 3. [Grabbing state from storage](Grabbing-state-from-storage)
 4. [Listening to changes](Listening-to-changes)
 5. [Changing state in storage](Changing-state-in-storage)
+6. [FAQ](FAQ)
 
 ### 2. API
 1. [Create instance](Create-instance)
@@ -31,5 +32,3 @@
 3. [Isomorphic app](Isomorphic-app)
 3. [Pagination](Pagination)
 4. [Caching](Caching)
-
-[FAQ](FAQ)
