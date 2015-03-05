@@ -1,3 +1,5 @@
+- [autoCommit](autoCommit)
+
 By default Baobab triggers events like this:
 
 ```js
