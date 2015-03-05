@@ -26,5 +26,5 @@ So I would think you probably have a couple of questions here.
 **1. Why do we have two arrays? Would that not make duplicates of our product records?**
 Yes, you are perfectly right, but how would you do this traditionally? You would probably still have an array with all the products and your view/component would filter that array/collection. But that is the same thing, that filter returns a new array. But instead of isolating that array in the view/component we make it available to all other components.
 
-**2. What about the categories in the search result, where are those defined?
+**2. What about the categories in the search result, where are those defined?**
 This, on the other hand, is taken care of inside the component. This is how the component chooses to display the contents of the search result. When the component iterates the search result, which is sorted by category already, it will add an extra row indicating a change of category. 
