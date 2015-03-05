@@ -2,7 +2,7 @@
 
 It is mainly inspired by functional [zippers](http://clojuredocs.org/clojure.zip/zipper) such as Clojure's ones and by [Om](https://github.com/swannodette/om)'s cursors.
 
-It can be paired with **React JS** easily through [mixins](#react-mixins) to provide a centralized model holding your application's state.
+It can be paired with **React JS** easily through [mixins](The-mixins) to provide a centralized model holding your application's state.
 
 ## Why do I want to use Baobab?
 How we build content for the web browser has changed a lot the last 5 years. In addition to looking at the browser as a document reader, it is now able to run applications built with JavaScript. 
