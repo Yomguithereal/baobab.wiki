@@ -14,7 +14,7 @@ store.select('todos');
 // Select with index
 store.select('todos', 'items', 0);
 
-// Select with map
+// Select with object
 store.select('todos', 'items', {id: '123'});
 
 // Select by multiple select
@@ -36,6 +36,11 @@ store.select(['todos', 'items', {id: '123'}]);
 // Combine
 store.select(['todos'], 'items').select(0);
 store.select(['todos'], 'items').select({id: '123');
+
+// Filter arrays
+store.select('todos', 'items', function (todo) {
+  return todo.completed;
+});
 
 // You can also point to data that is not set yet,
 // but might be later
