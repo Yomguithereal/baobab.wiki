@@ -13,7 +13,7 @@
 5. [Register listeners](Register-listeners)
 6. [Options](Options)
 
-### 3. Build a React JS app
+### 3. React JS practices
 1. [Baobab options](Baobab-options)
 2. [The mixins](The-mixins)
 3. [The concepts](The-concepts)
