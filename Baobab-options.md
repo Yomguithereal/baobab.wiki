@@ -4,7 +4,7 @@ For optimized rendering "out of the box" set two options to your storage.
 var Baobab = require('baobab');
 var React = require('react/addons');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   shiftReferences: true,
