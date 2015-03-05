@@ -1,30 +1,30 @@
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 });
 
 // Register to updates
-store.select('todos').on('update', function () {
+tree.select('todos').on('update', function () {
   // I triggered 
 });
 
-store.select('todos').push('foo');
+tree.select('todos').push('foo');
 
 // Register to state being removed from storage
-store.select('todos').on('irrelevant', function () {
+tree.select('todos').on('irrelevant', function () {
   // I triggered
 });
 
-store.edit({});
+tree.edit({});
 
 // Register to state being added to storage
-store.select('todos', 0).on('relevant', function () {
+tree.select('todos', 0).on('relevant', function () {
   // I triggered
 });
 
-store.select('todos').push('foo');
+tree.select('todos').push('foo');
 ```
 
 ### Combined listeners
@@ -33,15 +33,15 @@ At times, you might want to listen to updates concerning a logical combination o
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: [],
   emails: [],
   notifications: []
 });
 
-var todos = store.select('todos');
-var notifications = store.select('notifications');
-var emails = store.select('emails');
+var todos = tree.select('todos');
+var notifications = tree.select('notifications');
+var emails = tree.select('emails');
 
 // Simple "or" combination
 var todosOrNotifications = todos.or(notifications);
