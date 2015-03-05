@@ -113,7 +113,7 @@ var addTodo = function (title) {
 module.exports = addTodo;
 ```
 
-So what we did here was to combine server state and UI state. This is perfectly okay because we control what is going to the server and what we make available to the client. When we do not abstract simple concepts like objects and array into complex abstractions like a Model and a Collection, the code is a lot easier to read and to understand. Now our components has gotten the following functionality:
+So what we did here was to combine server state and UI state. This is perfectly okay because we control what is going to the server and what we make available to the client. When we do not abstract simple concepts like objects and arrays into complex abstractions like a Model and a Collection, the code is a lot easier to read and understand. Now our components has gotten the following functionality:
 
 - Show loading indication while fetching todos
 - Show error when fetching of todos fail
