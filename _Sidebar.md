@@ -11,6 +11,7 @@
 3. [Get state](Get-state)
 4. [Set state](Set-state)
 5. [Register listeners](Register-listeners)
+6. [Options](Options)
 
 ### 3. Build a React JS app
 1. [The mixins](The-mixins)
