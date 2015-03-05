@@ -12,13 +12,20 @@ var utils = require('./utils.js');
 store.get(); // { todos: [] }
 
 var addTodo = function (title) {
+
   var todo = {
     id: utils.createId(),
     title: title,
     completed: false,
     isLoading: true
   };
+  
+  // Optimistic update
   store.select('todos').unshift(todo);
+
+  // Create a cursor for later update
+  var cursor = store.select('todos', {id: todo.id});
+
   return ajax.post('/todos', {
     title: todo.title,
     completed: todo.completed
