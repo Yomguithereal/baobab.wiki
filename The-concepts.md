@@ -22,6 +22,7 @@ module.exports = new Emmet();
 ```
 
 ### Components
+*App.jsx*
 ```js
 var store = require('./store.js');
 var events = require('./events.js');
