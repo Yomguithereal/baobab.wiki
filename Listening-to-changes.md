@@ -14,7 +14,7 @@ var latestTodo = store.select('todos', 0);
 // We listen to any changes in the todos array, it
 // being the array itself or something inside the array
 todos.on('update', function () {
-  // I trigger always
+  // I always trigger
 });
 
 // We listen to any changes on the first todo in the,
