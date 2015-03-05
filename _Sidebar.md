@@ -15,3 +15,8 @@
 ### 3. Build a React JS app
 1. [The mixins](The-mixins)
 2. [The concepts](The-concepts)
+
+### 4. Complex issues
+1. [Defining a storage](Defining-a-storage)
+2. [Pagination](Pagination)
+3. [Caching](Caching)
