@@ -1,10 +1,10 @@
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: [],
   isLoading: false
 });
 
-module.exports = store;
+module.exports = tree;
 ```
