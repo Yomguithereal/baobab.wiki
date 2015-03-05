@@ -1,16 +1,16 @@
-### Why does the caret on my input jump when syncing with Baobab storage?
+### Why does the caret on my input jump when syncing with the tree?
 
-First of all you might consider not doing this. It is very unlikely that something else in your application needs to know about every single keypress to an input. It is recommended to move the value of the input into the store, when it actually is required.
+First of all you might consider not doing this. It is very unlikely that something else in your application needs to know about every single keypress to an input. It is recommended to move the value of the input into the tree when it actually is required.
 
 If you do want to update on each keypress though, you have to commit the change, unless you have set `asynchronous: false` in your options.
 
 ```jsx
-var store = new Boabab({
+var tree = new Boabab({
   inputValue: null
 });
 
 var Input = React.createClass({
-  mixins: [store.mixin],
+  mixins: [tree.mixin],
   cursors: {
     value: ['inputValue']
   },
@@ -24,9 +24,9 @@ var Input = React.createClass({
 });
 ```
 
-### My storage data seems to be out of sync?
+### My tree data seems to be out of sync?
 
-TL;DR: Don't mutate things in your *baobab* storage. Let it handle its own mutations.
+TL;DR: Don't mutate things in your *baobab* tree. Let it handle its own mutations.
 
 For performance and size reasons *baobab* does not (yet?) use an immutable data structure. However, because it aims at producing a one-way data flow for your application state (like **React** would at component level), it must be used like an immutable data structure.
 
