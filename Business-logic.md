@@ -13,7 +13,8 @@ store.get(); // { todos: [] }
 
 var addTodo = function (title) {
 
-  // Create the client version of the object
+  // Create the client version of the object with
+  // a temporary ID for reference
   var todo = {
     id: utils.createId(),
     title: title,
@@ -34,9 +35,11 @@ var addTodo = function (title) {
     title: todo.title,
     completed: todo.completed
   })
-  .success(function (todo) {
-    todo.isLoading = false;
-    todoCursor.merge(todo);
+  .success(function (todoId) {
+    todoCursor.merge({
+      id: todoId,
+      isLoading: false
+    });
   })
   .error(function (error) {
     todoCursor.merge({
