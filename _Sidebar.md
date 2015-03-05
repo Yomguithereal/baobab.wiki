@@ -6,5 +6,10 @@
 5. [Changing state in storage](Changing-state-in-storage)
 
 ### 2. API
+1. [Create instance](Create-instance)
+2. [Select state](Select-state)
+3. [Get state](Get-state)
+4. [Set state](Set-state)
+5. [Register listeners](Register-listeners)
 
 ### 3. Building an app
