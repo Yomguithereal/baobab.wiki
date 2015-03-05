@@ -1,5 +1,3 @@
-
-## Pointing into the storage (cursor) and getting state
 ```js
 var Baobab = require('baobab');
 
