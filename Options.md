@@ -155,7 +155,7 @@ cursorA === cursorB // false, as opposed to true with default setting
 ```
 
 # maxHistory
-Max number of records the tree is allowed to tree within its internal history.
+Max number of records the tree is allowed to have within its internal history.
 
 ```js
 var Baobab = require('baobab');
