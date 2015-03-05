@@ -14,10 +14,11 @@
 6. [Options](Options)
 
 ### 3. Build a React JS app
-1. [The mixins](The-mixins)
-2. [The concepts](The-concepts)
-3. [Business logic](Business-logic)
-4. [Scaling](Scaling)
+1. [Baobab options](Baobab-options)
+2. [The mixins](The-mixins)
+3. [The concepts](The-concepts)
+4. [Business logic](Business-logic)
+5. [Scaling](Scaling)
 
 ### 4. Complex issues
 1. [Defining a storage](Defining-a-storage)
