@@ -54,4 +54,71 @@ events.on('fetchTodos', fetchTodos);
 events.emit('fetchTodos');
 ```
 
-The todos being fetched now has the structure: `{ title: 'foo', completed: false }`. So let us take a look at how we would add a new todo with optimistic updates.
+Now, this was an easy one We could easily put a UI state, `isPending`, as on property and the server state, `todos`, as an other property. But what happens when we try to add a new todo? 
+
+The todos being fetched now has the structure: `{ id: '123', title: 'foo', completed: false }`. We have to add some more properties to indicate if it is pending or has an error.
+
+*addTodo.js*
+```js
+var tree = require('./tree.js');
+var ajax = require('ajax'); // Some promise based ajax lib
+var utils = require('./utils.js');
+
+var addTodo = function (title) {
+
+  // Create the client version of the object with
+  // a temporary ID for reference. We also add
+  // two extra properties which the UI needs
+  var todo = {
+    id: utils.createId(),
+    title: title,
+    completed: false,
+    isPending: true,
+    error: null
+  };
+
+  // Optimistic update is done to the todos
+  // array, instantly displaying it
+  tree.select('todos').unshift(todo);
+
+  // Since we want to reference our todo later, we
+  // create a cursor pointing to it
+  var todoCursor = tree.select('todos', {id: todo.id});
+
+  // Now we post the data the server actually requires
+  return ajax.post('/todos', {
+    title: todo.title,
+    completed: todo.completed
+  })
+
+  // On success we add the returned ID and
+  // toggle the pending state
+  .success(function (todoId) {
+    todoCursor.merge({
+      id: todoId,
+      isPending: false
+    });
+  })
+
+  // On error we turn off the pending
+  // state and attach the error
+  .error(function (error) {
+    todoCursor.merge({
+      isPending: false,
+      error: error
+    });
+  });
+};
+
+module.exports = addTodo;
+```
+
+So what we did here was to combine server state and UI state. This is perfectly okay because we control what is going to the server and what we make available to the client. When we do not abstract simple concepts like objects and array into complex abstractions like a Model and a Collection, the code is a lot easier to read and to understand. Now our components has gotten the following functionality:
+
+- Show loading indication while fetching todos
+- Show error when fetching of todos fail
+- Fetch todos
+- Read todos
+- Add new todo
+- Show loading indication when saving new todo
+- Show error when saving of new todo failed
