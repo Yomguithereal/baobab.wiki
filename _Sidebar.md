@@ -8,10 +8,11 @@
 ### 2. API
 1. [Create instance](Create-instance)
 2. [Select state](Select-state)
-3. [Get state](Get-state)
-4. [Set state](Set-state)
-5. [Register listeners](Register-listeners)
-6. [Options](Options)
+3. [Traverse state(Traverse-state)
+4. [Get state](Get-state)
+5. [Set state](Set-state)
+6. [Register listeners](Register-listeners)
+7. [Options](Options)
 
 ### 3. React JS practices
 1. [Baobab options](Baobab-options)
