@@ -1,5 +1,11 @@
 - [autoCommit](#autoCommit)
 - [asynchronous](#asynchronous)
+- [mixins](#mixins)
+- [shiftReferences](#shiftReferences)
+- [clone](#clone)
+- [cloningFunction](#cloningFunction)
+- [cursorSingletons](#cursorSingletons)
+- [maxHistory](#maxHistory)
 
 By default Baobab triggers events like this:
 
@@ -68,7 +74,7 @@ store.select('todos').push('bar');
 console.log('second mutation'); // Runs 4.
 ```
 
-#### mixins array
+#### mixins
 Optional React JS mixins to merge with baobab's ones. Especially useful is adding the **PureRenderMixin** from React JS. The Baobab mixin will run first, so that you can access the cursors created.
 
 ```js
@@ -82,7 +88,7 @@ var store = new Baobab({
 });
 ```
 
-#### shiftReferences boolean [false]
+#### shiftReferences
 Tell the tree to shift references of the objects it updates so that functions performing shallow comparisons (such as the one used by the React JS PureRenderMixin), can assess that data changed.
 
 ```js
@@ -92,12 +98,12 @@ var React = require('react/addons');
 var store = new Baobab({
   todos: []
 }, {
-  shiftReferences: true,
+  shiftReferences: true, // Default: false
   mixins: [React.PureRenderMixin]
 });
 ```
 
-#### clone boolean [false]
+#### clone
 When you use the `get()` method on cursors, the data retrieved will be cloned. This has a performance hit, but makes sure that you are unable to mutate the data inside the tree. This is more a discipline issue really. You should not mutate state directly, but if you feel paranoid.
 
 ```js
@@ -105,7 +111,7 @@ var Baobab = require('baobab');
 var store = new Baobab({
   todos: []
 }, {
-  clone: true
+  clone: true // Default: false
 });
 
 var data = store.get();
@@ -115,7 +121,7 @@ data.todos.push('foo');
 store.get(); // { todos: [] }
 ```
 
-#### cloningFunction function
+#### cloningFunction
 The library's cloning method is minimalist on purpose and won't cover edgy cases. You remain free to pass your own more complex cloning function to the tree if needed.
 
 ```js
@@ -129,7 +135,7 @@ var store = new Baobab({
 });
 ```
 
-#### cursorSingletons boolean [true]
+#### cursorSingletons
 By default, a baobab tree stashes the created cursor so only one would be created per path. You can override this behavior by setting cursorSingletons to false.
 
 ```js
@@ -138,7 +144,7 @@ var Baobab = require('baobab');
 var store = new Baobab({
   todos: []
 }, {
-  cursorSingletons: false
+  cursorSingletons: false // Default: true
 });
 
 var cursorA = store.select('todos');
@@ -148,8 +154,27 @@ cursorA === cursorB // false, as opposed to true with default setting
 
 ```
 
-#### maxHistory number [0]
+#### maxHistory
 Max number of records the tree is allowed to store within its internal history.
+
+```js
+var Baobab = require('baobab');
+
+var store = new Baobab({
+  todos: []
+}, {
+  maxHistory: 1 // Default: 0
+});
+
+store.on('update', function () {
+  store.get(); // { todos: ['foo'] }
+  store.undo();
+  store.get(); // { todos: [] }
+});
+
+store.select('todos').push('foo');
+
+```
 #### typology Typology|object
 A custom typology to be used to validate the tree's data.
 
