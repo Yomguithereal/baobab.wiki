@@ -12,7 +12,7 @@ store.hasHistory(); // false
 store.on('update', function () {
   
   store.hasHistory(); // true
-  store.getHistory(); // 
+  store.getHistory(); // { data: { todos: [] }, log: [['todos']] }
   
   store.get(); // { todos: ['foo'] }
   store.undo();
