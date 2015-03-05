@@ -1,7 +1,7 @@
 ### 1. Introduction
 1. [Installing](Installing)
 2. [Creating a state tree](Creating-a-state-tree)
-3. [Grabbing state from the tree](Grabbing-state-from-storage)
+3. [Grabbing state from the tree](Grabbing-state-from-the-tree)
 4. [Listening to changes](Listening-to-changes)
 5. [Changing state in the tree](Changing-state-in-storage)
 6. [FAQ](FAQ)
