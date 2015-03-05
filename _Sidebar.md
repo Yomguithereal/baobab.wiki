@@ -12,4 +12,5 @@
 4. [Set state](Set-state)
 5. [Register listeners](Register-listeners)
 
-### 3. Building an app
+### 3. Build a React JS app
+1. [The concepts](The-concepts)
