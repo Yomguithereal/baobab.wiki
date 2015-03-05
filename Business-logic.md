@@ -5,13 +5,27 @@ Let us imagine we want to add new todos. When doing so we want to post them to t
 *addTodo.js*
 ```js
 var store = require('./store.js');
-var fetch = require('fetch.js');
+var ajax = require('ajax'); // Some promise based ajax lib
+var utils = require('./utils.js');
 
 // Lets look at the store
-store.get(); // { todos: { items: [], isLoading
+store.get(); // { todos: [] }
 
-var addTodo = function () {
-  store.select('todos')
+var addTodo = function (title) {
+  var todo = {
+    id: utils.createId(),
+    title: title,
+    completed: false,
+    isLoading: true
+  };
+  store.select('todos').unshift(todo);
+  return ajax.post('/todos', {
+    title: todo.title,
+    completed: todo.completed
+  })
+  .success(function () {
+    
+  });
 };
 
 module.exports = addTodo;
