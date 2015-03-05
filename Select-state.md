@@ -27,6 +27,6 @@ todos.select(['todos'], 'items').select(0);
 
 // You can also point to data that is not set yet,
 // but might be later
-todos.select('i_will_get_data_later');
+todos.select('i_will_have_some_data_later');
 
 ```
