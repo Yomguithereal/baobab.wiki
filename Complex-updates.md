@@ -3,7 +3,7 @@ If one updates depends on an other update you can chain those updates together
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   nextId: 0
 });
 
@@ -11,7 +11,7 @@ var updateNextId = function(id) {
   return id + 1;
 };
 
-var nextId = store.select('nextId');
+var nextId = tree.select('nextId');
 
 // On update event this will produce 1
 nextId.apply(updateNextId);
@@ -37,7 +37,7 @@ The available commands are the following and are basically the same as the curso
 * `$merge`
 
 ```js
-var store = new Baobab({
+var tree = new Baobab({
   users: {
     john: {
       firstname: 'John',
@@ -50,7 +50,7 @@ var store = new Baobab({
   }
 });
 
-store.update({
+tree.update({
   users: {
     john: {
       firstname: {
@@ -67,7 +67,7 @@ store.update({
   }
 });
 
-store.select('users', 'john').update({
+tree.select('users', 'john').update({
   firstname: {
     $set: 'Little Johnsie'
   }
