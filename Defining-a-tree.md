@@ -2,3 +2,29 @@ If you have been a developer for a few years you have to start changing your min
 
 When working with Baobab though you just have arrays and objects, and **they do not reflect what is in your database, they reflect how your UI is built**. So much like how backend developers plan how they are going to organize data in a database, you have to plan how to organize your state in a Baobab tree. Backend developers organize data to optimize writing and reading, you organize state for accessibility and scalability in the UI.
 
+Let us look at a very simple example stolen from the React JS site.
+
+![Image](http://facebook.github.io/react/img/blog/thinking-in-react-mock.png)
+
+This is the specification for defining the state of the application. Lets us create the state tree:
+
+```js
+var Baobab = require('baobab');
+
+var tree = new Baobab({
+  searchValue: '',
+  onlyProductsInStock: false,
+  products: [],
+  searchResultByCategory: []
+});
+
+module.exports = tree;
+```
+
+So I would think you probably have a couple of questions here.
+
+**1. Why do we have two arrays? Would that not make duplicates of our product records?**
+Yes, you are perfectly right, but how would you do this traditionally? You would probably still have an array with all the products and your view/component would filter that array/collection. But that is the same thing, that filter returns a new array. But instead of isolating that array in the view/component we make it available to all other components.
+
+**2. What about the categories in the search result, where are those defined?
+This, on the other hand, is taken care of inside the component. This is how the component chooses to display the contents of the search result. When the component iterates the search result, which is sorted by category already, it will add an extra row indicating a change of category. 
