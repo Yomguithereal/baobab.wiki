@@ -25,7 +25,8 @@ todos.select(['todos', 'items', 0]);
 // Combine
 todos.select(['todos'], 'items').select(0);
 
-// Select unset
+// You can also point to data that is not set yet,
+// but might be later
 todos.select('i_will_get_data_later');
 
 ```
