@@ -11,8 +11,9 @@
 3. [Get state](Get-state)
 4. [Traverse state](Traverse-state)
 5. [Set state](Set-state)
-6. [Register listeners](Register-listeners)
-7. [Options](Options)
+6. [Verify state](Verify-state)
+7. [Register listeners](Register-listeners)
+8. [Options](Options)
 
 ### 3. React JS practices
 1. [Baobab options](Baobab-options)
