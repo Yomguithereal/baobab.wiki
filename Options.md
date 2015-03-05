@@ -1,4 +1,5 @@
 - [autoCommit](#autoCommit)
+- [asynchronous](#asynchronous)
 
 By default Baobab triggers events like this:
 
