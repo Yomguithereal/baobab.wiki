@@ -1,4 +1,4 @@
-In addition to the three basic concepts, **Tree**, **Event hub** and **Components**, you will need business logic. This is the part that controls the state of your application. The business logic can listen to events triggered by components and it can reach into the storage to change the state.
+In addition to the three basic concepts, **Tree**, **Event hub** and **Components**, you will need business logic. This is the part that controls the state of your application. The business logic can listen to events triggered by components and it can reach into the tree to change the state.
 
 Let us imagine we want to add new todos. When doing so we want to post them to the server and control the, pending, success and error of that operation.
 
