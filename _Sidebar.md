@@ -27,7 +27,7 @@
 5. [Scaling](Scaling)
 
 ### 4. Complex issues (WIP)
-1. [Defining a tree](Defining-a-storage)
+1. [Defining a tree](Defining-a-tree)
 2. [Client vs Server state](Client-vs-Server-state)
 3. [Isomorphic app](Isomorphic-app)
 3. [Pagination](Pagination)
