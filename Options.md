@@ -1,4 +1,4 @@
-- [autoCommit](#autoCommit-boolean-[true])
+- [autoCommit](#autoCommit)
 
 By default Baobab triggers events like this:
 
@@ -23,7 +23,7 @@ console.log('second mutation'); // Runs 2.
 ```
 
 
-#### autoCommit boolean [true] 
+#### autoCommit
 When you use the mutation methods of Baobab (push, set, merge etc.) it will batch up these changes and make one single commit, which then triggers update events. By turning off autoCommit you can control exactly when Baobab should to this operation. This is useful if you have a large application and need to fine control when updates are to be emitted.
 
 ```js
