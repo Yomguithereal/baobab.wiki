@@ -25,4 +25,7 @@ todos.select(['todos', 'items', 0]);
 // Combine
 todos.select(['todos'], 'items').select(0);
 
+// Select unset
+todos.select('i_will_get_data_later');
+
 ```
