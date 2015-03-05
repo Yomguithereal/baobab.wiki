@@ -6,7 +6,7 @@ Let us look at a very simple example stolen from the React JS site.
 
 ![Image](http://facebook.github.io/react/img/blog/thinking-in-react-mock.png)
 
-This is the specification for defining the state of the application. Lets us create the state tree:
+You can look at this as the specification for defining the state of the application. Lets us create the state tree:
 
 ```js
 var Baobab = require('baobab');
