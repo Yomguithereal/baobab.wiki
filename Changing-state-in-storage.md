@@ -1,3 +1,5 @@
+You have several ways of changing the state in your storage. Most of them are traditional API methods like **push**, **concat**, **unshift** etc. for arrays, but you also have **set** and **edit**, as shown below.
+
 ```js
 var Baobab = require('baobab');
 var fetch = require('fetch');
