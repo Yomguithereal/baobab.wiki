@@ -28,7 +28,8 @@ var addTodo = function (title) {
   // Create a cursor for later update
   var todoCursor = store.select('todos', {id: todo.id});
 
-  // Post the server side version of the object
+  // Post the server side version of the object and
+  // return a promise
   return ajax.post('/todos', {
     title: todo.title,
     completed: todo.completed
