@@ -4,29 +4,38 @@ var Baobab = require('baobab');
 var store = new Baobab({
   todos: {
     isLoading: false,
-    items: []
+    items: [{id: '123', title: 'foo'}]
   }
 });
 
+// Select with string
+store.select('todos');
+
+// Select with index
+store.select('todos', 'items', 0);
+
+// Select with map
+store.select('todos', 'items', {id: '123'});
+
 // Select by multiple select
-todos.selector('todos').select('items');
-todos.selector('todos').select('items').select(0);
+store.select('todos').select('items');
+store.select('todos').select('items').select(0);
 
 // Select by multiple arguments
-todos.select('todos');
-todos.select('todos', 'isLoading');
-todos.select('todos', 'items', 0);
+store.select('todos');
+store.select('todos', 'isLoading');
+store.select('todos', 'items', 0);
 
 // Select by array
-todos.select(['todos']);
-todos.select(['todos', 'isLoading']);
-todos.select(['todos', 'items', 0]);
+store.select(['todos']);
+store.select(['todos', 'isLoading']);
+store.select(['todos', 'items', 0]);
 
 // Combine
-todos.select(['todos'], 'items').select(0);
+store.select(['todos'], 'items').select(0);
 
 // You can also point to data that is not set yet,
 // but might be later
-todos.select('i_will_have_some_data_later');
+store.select('i_will_have_some_data_later');
 
 ```
