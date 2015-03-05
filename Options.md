@@ -6,6 +6,8 @@
 - [cloningFunction](#cloningFunction)
 - [cursorSingletons](#cursorSingletons)
 - [maxHistory](#maxHistory)
+- [typology](#typology)
+- [validate](#validate)
 
 By default Baobab triggers events like this:
 
@@ -74,7 +76,7 @@ store.select('todos').push('bar');
 console.log('second mutation'); // Runs 4.
 ```
 
-#### mixins
+# mixins
 Optional React JS mixins to merge with baobab's ones. Especially useful is adding the **PureRenderMixin** from React JS. The Baobab mixin will run first, so that you can access the cursors created.
 
 ```js
@@ -88,7 +90,7 @@ var store = new Baobab({
 });
 ```
 
-#### shiftReferences
+# shiftReferences
 Tell the tree to shift references of the objects it updates so that functions performing shallow comparisons (such as the one used by the React JS PureRenderMixin), can assess that data changed.
 
 ```js
@@ -103,7 +105,7 @@ var store = new Baobab({
 });
 ```
 
-#### clone
+# clone
 When you use the `get()` method on cursors, the data retrieved will be cloned. This has a performance hit, but makes sure that you are unable to mutate the data inside the tree. This is more a discipline issue really. You should not mutate state directly, but if you feel paranoid.
 
 ```js
@@ -121,7 +123,7 @@ data.todos.push('foo');
 store.get(); // { todos: [] }
 ```
 
-#### cloningFunction
+# cloningFunction
 The library's cloning method is minimalist on purpose and won't cover edgy cases. You remain free to pass your own more complex cloning function to the tree if needed.
 
 ```js
@@ -135,7 +137,7 @@ var store = new Baobab({
 });
 ```
 
-#### cursorSingletons
+# cursorSingletons
 By default, a baobab tree stashes the created cursor so only one would be created per path. You can override this behavior by setting cursorSingletons to false.
 
 ```js
@@ -154,7 +156,7 @@ cursorA === cursorB // false, as opposed to true with default setting
 
 ```
 
-#### maxHistory
+# maxHistory
 Max number of records the tree is allowed to store within its internal history.
 
 ```js
@@ -175,8 +177,8 @@ store.on('update', function () {
 store.select('todos').push('foo');
 
 ```
-#### typology Typology|object
+# typology
 A custom typology to be used to validate the tree's data.
 
-#### validate object
+# validate
 A typology schema ensuring the tree's data is valid.
