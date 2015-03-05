@@ -1,7 +1,7 @@
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: {
     items: [],
     isLoading: false,
@@ -14,24 +14,24 @@ var store = new Baobab({
 /*
  * EDIT (universal)
  */
-store.select('todos', 'items').edit([{title: 'foo'}]); 
+tree.select('todos', 'items').edit([{title: 'foo'}]); 
 
-store.select('todos', 'isLoading').edit(true);
+tree.select('todos', 'isLoading').edit(true);
 
-store.select('user').edit({name: 'Lars', age: 31});
+tree.select('user').edit({name: 'Lars', age: 31});
 
 /*
  * APPLY (universal)
  */
-store.select('todos', 'items').apply(function (items) {
+tree.select('todos', 'items').apply(function (items) {
   return items.concat({title: 'foo'});
 });
 
-store.select('todos', 'isLoading').apply(function (isLoading) {
+tree.select('todos', 'isLoading').apply(function (isLoading) {
   return !isLoading;
 });
 
-store.select('user').apply(function (user) {
+tree.select('user').apply(function (user) {
   user.age = 32;
   return user;
 });
@@ -39,21 +39,21 @@ store.select('user').apply(function (user) {
 /*
  * SET (objects)
  */
-store.select('todos').set('isLoading', true);
+tree.select('todos').set('isLoading', true);
 
 /*
  * MERGE (objects)
  */
-store.select('user').merge({ age: 30, likes: 'apples'});
+tree.select('user').merge({ age: 30, likes: 'apples'});
 
 /*
  * PUSH (arrays)
  */
-store.select('todos', 'items').push({title: 'foo'});
+tree.select('todos', 'items').push({title: 'foo'});
 
 /*
  * UNSHIFT (arrays)
  */
-store.select('todos', 'items').unshift({title: 'bar'});
+tree.select('todos', 'items').unshift({title: 'bar'});
 
 ```
