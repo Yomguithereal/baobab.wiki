@@ -3,16 +3,16 @@
 var Baobab = require('baobab');
 
 var tree = new Baobab({
-  first: {
-    second: 'yeah'
+  level1: {
+    level2: 'yeah'
   }
 });
 
-var level2 = tree.select('first', 'second');
+var level2 = tree.select('level1', 'level2');
 
 var level1 = level2.up();
 
-level1.get(); // { first: { second: 'yeah' } }
+level1.get(); // { level1: { level2: 'yeah' } }
 ```
 
 ### Left, right and down
