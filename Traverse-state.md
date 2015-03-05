@@ -9,10 +9,11 @@ var tree = new Baobab({
 });
 
 var level2 = tree.select('level1', 'level2');
+level2.get(); // "yeah"
 
 var level1 = level2.up();
 
-level1.get(); // { level1: { level2: 'yeah' } }
+level1.get(); // { level2: 'yeah' }
 ```
 
 ### Left, right and down
