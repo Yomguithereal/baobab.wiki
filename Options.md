@@ -31,7 +31,7 @@ var Baobab = require('baobab');
 var store = new Baobab({
   todos: []
 }, {
-  autoCommit: false
+  autoCommit: false // Default: true
 });
 
 store.on('update', function () {
