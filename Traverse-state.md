@@ -12,6 +12,7 @@ var level2 = tree.select('first', 'second');
 
 var level1 = level2.up();
 
+level1.get(); // { first: { second: 'yeah' } }
 ```
 
 ### Left, right and down
