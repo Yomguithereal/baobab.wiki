@@ -1,5 +1,5 @@
 ### Chaining
-If one updates depends on an other update you can chain those updates together
+If one update depends on an other update you can chain those updates together
 ```js
 var Baobab = require('baobab');
 
