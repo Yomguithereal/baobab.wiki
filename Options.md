@@ -13,21 +13,21 @@ By default Baobab triggers events like this:
 
 ```js
 var Baobab = require('baobab');
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   asynchronous: false
 });
 
-store.on('update', function () {
+tree.on('update', function () {
 
   // Runs last, only once, mutations are batched
   console.log('update'); 
 });
 
-store.select('todos').push('foo');
+tree.select('todos').push('foo');
 console.log('first mutation'); // Runs 1.
-store.select('todos').push('bar');
+tree.select('todos').push('bar');
 console.log('second mutation'); // Runs 2.
 ```
 
@@ -37,21 +37,21 @@ When you use the mutation methods of Baobab (push, set, merge etc.) it will batc
 
 ```js
 var Baobab = require('baobab');
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   autoCommit: false // Default: true
 });
 
-store.on('update', function () {
+tree.on('update', function () {
 
   // Runs first, but only once
   console.log('update');
 });
 
-store.select('todos').push('foo'); // Will not trigger event
-store.select('todos').push('bar'); // Will not trigger event
-store.commit(); // Triggers the event synchronously
+tree.select('todos').push('foo'); // Will not trigger event
+tree.select('todos').push('bar'); // Will not trigger event
+tree.commit(); // Triggers the event synchronously
 console.log('Committed'); // Runs last
 ```
 
@@ -60,19 +60,19 @@ In combination with the default `autoCommit: true` you can control if you want e
 
 ```js
 var Baobab = require('baobab');
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   asynchronous: false // Default: true
 });
 
-store.on('update', function () {
+tree.on('update', function () {
   console.log('update'); // Runs 1. and 3.
 });
 
-store.select('todos').push('foo');
+tree.select('todos').push('foo');
 console.log('first mutation'); // Runs 2.
-store.select('todos').push('bar');
+tree.select('todos').push('bar');
 console.log('second mutation'); // Runs 4.
 ```
 
@@ -83,7 +83,7 @@ Optional React JS mixins to merge with baobab's ones. Especially useful is addin
 var Baobab = require('baobab');
 var React = require('react/addons');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   mixins: [React.PureRenderMixin]
@@ -97,7 +97,7 @@ Tell the tree to shift references of the objects it updates so that functions pe
 var Baobab = require('baobab');
 var React = require('react/addons');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   shiftReferences: true, // Default: false
@@ -110,17 +110,17 @@ When you use the `get()` method on cursors, the data retrieved will be cloned. T
 
 ```js
 var Baobab = require('baobab');
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   clone: true // Default: false
 });
 
-var data = store.get();
+var data = tree.get();
 data.todos.push('foo');
 
 // Still empty, as opposed to default behavior
-store.get(); // { todos: [] }
+tree.get(); // { todos: [] }
 ```
 
 # cloningFunction
@@ -130,7 +130,7 @@ The library's cloning method is minimalist on purpose and won't cover edgy cases
 var Baobab = require('baobab');
 var mySafeDeepClone = require('./mySafeDeepClone');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   cloningFunction: mySafeDeepClone
@@ -143,38 +143,38 @@ By default, a baobab tree stashes the created cursor so only one would be create
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   cursorSingletons: false // Default: true
 });
 
-var cursorA = store.select('todos');
-var cursorB = stor.select('todos');
+var cursorA = tree.select('todos');
+var cursorB = tree.select('todos');
 
 cursorA === cursorB // false, as opposed to true with default setting
 
 ```
 
 # maxHistory
-Max number of records the tree is allowed to store within its internal history.
+Max number of records the tree is allowed to tree within its internal history.
 
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   maxHistory: 1 // Default: 0
 });
 
-store.on('update', function () {
-  store.get(); // { todos: ['foo'] }
-  store.undo();
-  store.get(); // { todos: [] }
+tree.on('update', function () {
+  tree.get(); // { todos: ['foo'] }
+  tree.undo();
+  tree.get(); // { todos: [] }
 });
 
-store.select('todos').push('foo');
+tree.select('todos').push('foo');
 
 ```
 # typology
