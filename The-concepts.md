@@ -1,19 +1,19 @@
 ## The three basic parts
 
-### The storage
-*store.js*
+### The tree
+*tree.js*
 ```js
 var Baobab = require('baobab');
 var React = require('react/addons');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 }, {
   shiftReferences: true,
   mixins: [React.addons.PureRenderMixin]
 });
 
-module.exports = store;
+module.exports = tree;
 ```
 
 ### The event hub
@@ -28,12 +28,12 @@ module.exports = new Emmet();
 ### Components
 *App.jsx*
 ```js
-var store = require('./store.js');
+var tree = require('./tree.js');
 var events = require('./events.js');
 var React = require('react');
 
 var Todos = React.createClass({
-  mixins: [store.mixin],
+  mixins: [tree.mixin],
   cursors: {
     todos: ['todos']
   },
@@ -68,4 +68,4 @@ var Todos = React.createClass({
 ```
 
 ## Summary
-Ideally the only thing your components depend on is the store and the event hub. That makes your components completely decoupled from your business logic. This is important to keep your application manageable and scaleable. It also makes it very easy to introduce isomorphism. 
+Ideally the only thing your components depend on is the tree and the event hub. That makes your components completely decoupled from your business logic. This is important to keep your application manageable and scaleable. It also makes it very easy to introduce isomorphism. 
