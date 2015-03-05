@@ -15,8 +15,6 @@ By default Baobab triggers events like this:
 var Baobab = require('baobab');
 var tree = new Baobab({
   todos: []
-}, {
-  asynchronous: false
 });
 
 tree.on('update', function () {
