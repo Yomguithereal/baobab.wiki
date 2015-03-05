@@ -1,15 +1,15 @@
-In addition to the three basic concepts, **Storage**, **Event hub** and **Components**, you will need business logic. This is the part that controls the state of your application. The business logic can listen to events triggered by components and it can reach into the storage to change the state.
+In addition to the three basic concepts, **Tree**, **Event hub** and **Components**, you will need business logic. This is the part that controls the state of your application. The business logic can listen to events triggered by components and it can reach into the storage to change the state.
 
 Let us imagine we want to add new todos. When doing so we want to post them to the server and control the, pending, success and error of that operation.
 
 *addTodo.js*
 ```js
-var store = require('./store.js');
+var tree = require('./tree.js');
 var ajax = require('ajax'); // Some promise based ajax lib
 var utils = require('./utils.js');
 
-// Lets look at the store
-store.get(); // { todos: [] }
+// Lets look at the tree
+tree.get(); // { todos: [] }
 
 var addTodo = function (title) {
 
@@ -24,10 +24,10 @@ var addTodo = function (title) {
   };
   
   // Optimistic update
-  store.select('todos').unshift(todo);
+  tree.select('todos').unshift(todo);
 
   // Create a cursor for later update
-  var todoCursor = store.select('todos', {id: todo.id});
+  var todoCursor = tree.select('todos', {id: todo.id});
 
   // Post the server side version of the object and
   // return a promise
