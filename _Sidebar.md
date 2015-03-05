@@ -16,9 +16,10 @@
 1. [The mixins](The-mixins)
 2. [The concepts](The-concepts)
 3. [Business logic](Business-logic)
-4. [A todo app](A-todo-app)
+4. [Scaling](Scaling)
 
 ### 4. Complex issues
 1. [Defining a storage](Defining-a-storage)
-2. [Pagination](Pagination)
-3. [Caching](Caching)
+2. [Client vs Server state](Client-vs-Server-state)
+3. [Pagination](Pagination)
+4. [Caching](Caching)
