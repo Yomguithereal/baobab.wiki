@@ -12,11 +12,11 @@
 4. [Traverse state](Traverse-state)
 5. [Update state](Update-state)
 6. [Complex updates](Complex-updates)
-6. [Verify state](Verify-state)
-7. [Register listeners](Register-listeners)
-8. [History](History)
-9. [Validation](Validation)
-10. [Options](Options)
+7. [Verify state](Verify-state)
+8. [Register listeners](Register-listeners)
+9. [History](History)
+10. [Validation](Validation)
+11. [Options](Options)
 
 ### 3. React JS practices
 1. [Baobab options](Baobab-options)
