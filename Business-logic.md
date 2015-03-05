@@ -19,7 +19,7 @@ var addTodo = function (title) {
     id: utils.createId(),
     title: title,
     completed: false,
-    isLoading: true,
+    isPending: true,
     error: null
   };
   
@@ -38,12 +38,12 @@ var addTodo = function (title) {
   .success(function (todoId) {
     todoCursor.merge({
       id: todoId,
-      isLoading: false
+      isPending: false
     });
   })
   .error(function (error) {
     todoCursor.merge({
-      isLoading: false,
+      isPending: false,
       error: error
     });
   });
