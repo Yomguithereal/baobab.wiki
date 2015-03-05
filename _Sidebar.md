@@ -15,6 +15,7 @@
 ### 3. Build a React JS app
 1. [The mixins](The-mixins)
 2. [The concepts](The-concepts)
+3. [Business logic](Business-logic)
 
 ### 4. Complex issues
 1. [Defining a storage](Defining-a-storage)
