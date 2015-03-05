@@ -11,6 +11,9 @@ var tree = new Baobab({
 // Select with string
 tree.select('todos');
 
+// Select by multiple arguments
+tree.select('todos', 'isLoading');
+
 // Select with index
 tree.select('todos', 'items', 0);
 
@@ -20,12 +23,6 @@ tree.select('todos', 'items', {id: '123'});
 // Select by multiple select
 tree.select('todos').select('items');
 tree.select('todos').select('items').select(0);
-
-// Select by multiple arguments
-tree.select('todos');
-tree.select('todos', 'isLoading');
-tree.select('todos', 'items', 0);
-tree.select('todos', 'items', {id: '123'});
 
 // Select by array
 tree.select(['todos']);
