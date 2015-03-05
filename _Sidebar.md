@@ -15,7 +15,8 @@
 6. [Verify state](Verify-state)
 7. [Register listeners](Register-listeners)
 8. [History](History)
-9. [Options](Options)
+9. [Validation](Validation)
+10. [Options](Options)
 
 ### 3. React JS practices
 1. [Baobab options](Baobab-options)
