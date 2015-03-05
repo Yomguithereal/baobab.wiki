@@ -16,7 +16,7 @@ module.exports = store;
 
 ```
 
-## Big stores
+## Big storage
 You can split domains of your store into different modules.
 ```js
 var Baobab = require('baobab');
