@@ -1,4 +1,4 @@
-```
+```js
 var Baobab = require('baobab');
 
 var store = new Baobab({
