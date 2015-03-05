@@ -61,3 +61,6 @@ var Todos = React.createClass({
   }
 });
 ```
+
+## Summary
+Ideally the only thing your components depend on is the store and the event hub. That makes your components completely decoupled from your business logic. This is important to keep your application manageable and scaleable. It also makes it very easy to introduce isomorphism. 
