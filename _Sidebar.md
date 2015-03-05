@@ -3,7 +3,7 @@
 2. [Creating a state storage](Creating-a-state-storage)
 3. [Grabbing state from storage](Grabbing-state-from-storage)
 4. [Listening to changes](Listening-to-changes)
-5. [Changing-state-in-storage](Changing-state-in-storage)
+5. [Changing state in storage](Changing-state-in-storage)
 
 ### API
 
