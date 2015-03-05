@@ -20,7 +20,7 @@
 4. [Business logic](Business-logic)
 5. [Scaling](Scaling)
 
-### 4. Complex issues
+### 4. Complex issues (WIP)
 1. [Defining a storage](Defining-a-storage)
 2. [Client vs Server state](Client-vs-Server-state)
 3. [Isomorphic app](Isomorphic-app)
