@@ -21,5 +21,6 @@
 ### 4. Complex issues
 1. [Defining a storage](Defining-a-storage)
 2. [Client vs Server state](Client-vs-Server-state)
+3. [Isomorphic app](Isomorphic-app)
 3. [Pagination](Pagination)
 4. [Caching](Caching)
