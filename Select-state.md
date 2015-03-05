@@ -25,14 +25,17 @@ store.select('todos').select('items').select(0);
 store.select('todos');
 store.select('todos', 'isLoading');
 store.select('todos', 'items', 0);
+store.select('todos', 'items', {id: '123'});
 
 // Select by array
 store.select(['todos']);
 store.select(['todos', 'isLoading']);
 store.select(['todos', 'items', 0]);
+store.select(['todos', 'items', {id: '123'}]);
 
 // Combine
 store.select(['todos'], 'items').select(0);
+store.select(['todos'], 'items').select({id: '123');
 
 // You can also point to data that is not set yet,
 // but might be later
