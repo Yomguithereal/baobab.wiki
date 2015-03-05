@@ -33,7 +33,7 @@ var Todos = React.createClass({
     todos: ['todos']
   },
   getInitialState: function () {
-    return { title: '' };
+    return {title: ''};
   },
   updateTitle: function (event) {
     this.setState({title: event.target.value});
