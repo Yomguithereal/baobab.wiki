@@ -1,4 +1,4 @@
-One of the more difficult mindsets is how you combine state that is collected from the server with state that is related to your UI. An example of this would be todos. Lets say you fetch todos from the server. While this is happening you want to indicate in the UI that a fetching of todos is pending. Also, when you add a new todo you want to do an optimistic update that tells the UI that is in pending state. If the save is successful you want to indicate that, and if it is an error you also want that indicated. So how would you handle this with a **Baobab** tree?
+One of the more difficult mindsets is how you combine state that is collected from the server with state that is related to your UI. An example of this would be todos. Lets say you fetch todos from the server. While this is happening you want to indicate in the UI that a fetching of todos is pending, and if something goes wrong it should display an error with the possibility to try again. Also, when you add a new todo you want to do an optimistic update that tells the UI that the todo is in pending state. If the save is successful you want to indicate that, and if it is an error you also want that indicated. So how would you handle this with a **Baobab** tree?
 
 As we know we need a tree and an event hub.
 
@@ -35,8 +35,8 @@ module.exports = function() {
       tree.set('todos', todos);
       tree.set('isPending', false);
     })
-    .error(function (err) {
-      tree.set('error', err);
+    .error(function (error) {
+      tree.set('error', error);
       tree.set('isPending', false);
     });
 };
@@ -54,7 +54,7 @@ events.on('fetchTodos', fetchTodos);
 events.emit('fetchTodos');
 ```
 
-Now, this was an easy one We could easily put a UI state, `isPending`, as on property and the server state, `todos`, as an other property. But what happens when we try to add a new todo? 
+Now, this was an easy one We could easily put UI state, `isPending` and `error`, as properties on the tree and the server state, `todos`, as an other property. But what happens when we try to add a new todo? 
 
 The todos being fetched now has the structure: `{ id: '123', title: 'foo', completed: false }`. We have to add some more properties to indicate if it is pending or has an error.
 
@@ -113,7 +113,21 @@ var addTodo = function (title) {
 module.exports = addTodo;
 ```
 
-So what we did here was to combine server state and UI state. This is perfectly okay because we control what is going to the server and what we make available to the client. When we do not abstract simple concepts like objects and arrays into complex abstractions like a Model and a Collection, the code is a lot easier to read and understand. Now our components has gotten the following functionality:
+And lets hook up the event:
+
+*main.js*
+```js
+var events = require('./events');
+var fetchTodos = require('./fetchTodos.js');
+var addTodo = require('./addTodo.js');
+
+events.on('fetchTodos', fetchTodos);
+events.on('addTodo', addTodo);
+
+events.emit('fetchTodos');
+```
+
+So what we did here was to combine server state and UI state. This is perfectly okay because we control what is going to the server and what we make available to the client. When we do not abstract simple concepts like objects and arrays into complex abstractions, like a Model and a Collection, the code is a lot easier to read and understand. Now our components has gotten the following functionality:
 
 - Show loading indication while fetching todos
 - Show error when fetching of todos fail
@@ -122,3 +136,5 @@ So what we did here was to combine server state and UI state. This is perfectly 
 - Add new todo
 - Show loading indication when saving new todo
 - Show error when saving of new todo failed
+
+This is some of the more complex scenarios we face as developers, but the state tree and the event hub creates this "sweet spot" of decoupling and scalability.
