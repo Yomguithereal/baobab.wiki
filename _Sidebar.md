@@ -1,9 +1,9 @@
 ### 1. Introduction
 1. [Installing](Installing)
-2. [Creating a state storage](Creating-a-state-storage)
-3. [Grabbing state from storage](Grabbing-state-from-storage)
+2. [Creating a tree(Creating-a-state-storage)
+3. [Grabbing state from the tree](Grabbing-state-from-storage)
 4. [Listening to changes](Listening-to-changes)
-5. [Changing state in storage](Changing-state-in-storage)
+5. [Changing state in the tree](Changing-state-in-storage)
 6. [FAQ](FAQ)
 
 ### 2. API
@@ -27,7 +27,7 @@
 5. [Scaling](Scaling)
 
 ### 4. Complex issues (WIP)
-1. [Defining a storage](Defining-a-storage)
+1. [Defining a tree](Defining-a-storage)
 2. [Client vs Server state](Client-vs-Server-state)
 3. [Isomorphic app](Isomorphic-app)
 3. [Pagination](Pagination)
