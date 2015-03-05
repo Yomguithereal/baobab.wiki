@@ -1,15 +1,15 @@
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   todos: []
 });
 
 // We create a cursor
-var todos = store.select('todos');
+var todos = tree.select('todos');
 
 // We can create a cursor to non existing data too
-var notifications = store.select('notifications');
+var notifications = tree.select('notifications');
 
 // Grabbing data
 todos.get(); // []
