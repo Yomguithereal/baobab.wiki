@@ -10,7 +10,7 @@
 2. [Select state](Select-state)
 3. [Get state](Get-state)
 4. [Traverse state](Traverse-state)
-5. [Update state](Set-state)
+5. [Update state](Update-state)
 6. [Complex updates](Complex-updates)
 6. [Verify state](Verify-state)
 7. [Register listeners](Register-listeners)
