@@ -6,7 +6,7 @@ Let us look at a very simple example stolen from the React JS site.
 
 ![Image](http://facebook.github.io/react/img/blog/thinking-in-react-mock.png)
 
-You can look at this as the specification for defining the state of the application. Lets us create the state tree:
+You can look at this as the specification for defining the state of the application. By looking at a mockup you are not only able to define what components you want to create, but you can also define the state tree:
 
 ```js
 var Baobab = require('baobab');
