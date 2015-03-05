@@ -31,3 +31,5 @@
 3. [Isomorphic app](Isomorphic-app)
 3. [Pagination](Pagination)
 4. [Caching](Caching)
+
+[FAQ](FAQ)
