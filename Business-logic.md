@@ -38,9 +38,11 @@ var addTodo = function (title) {
     todo.isLoading = false;
     todoCursor.merge(todo);
   })
-  .error(function (todo) {
-    todo.isLoading = false;
-    todoCursor.merge(todo);
+  .error(function (error) {
+    todoCursor.merge({
+      isLoading: false,
+      error: error
+    });
   });
 };
 
