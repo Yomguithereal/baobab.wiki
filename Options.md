@@ -46,7 +46,7 @@ store.commit(); // Triggers the event synchronously
 console.log('Committed'); // Runs last
 ```
 
-#### asynchronous boolean [true]
+# asynchronous
 In combination with the default `autoCommit: true` you can control if you want events to trigger synchronously on every single mutation. This has a performance hit, but makes the code more predictable.
 
 ```js
@@ -54,7 +54,7 @@ var Baobab = require('baobab');
 var store = new Baobab({
   todos: []
 }, {
-  asynchronous: false
+  asynchronous: false // Default: true
 });
 
 store.on('update', function () {
