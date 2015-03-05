@@ -5,6 +5,6 @@
 4. [Listening to changes](Listening-to-changes)
 5. [Changing state in storage](Changing-state-in-storage)
 
-### API
+### 2. API
 
-### Building an app
+### 3. Building an app
