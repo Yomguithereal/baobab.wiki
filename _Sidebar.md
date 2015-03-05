@@ -3,7 +3,7 @@
 2. [Creating a state tree](Creating-a-state-tree)
 3. [Grabbing state from the tree](Grabbing-state-from-the-tree)
 4. [Listening to changes](Listening-to-changes)
-5. [Changing state in the tree](Changing-state-in-storage)
+5. [Changing state in the tree](Changing-state-in-the-tree)
 6. [FAQ](FAQ)
 
 ### 2. API
