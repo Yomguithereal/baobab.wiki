@@ -3,7 +3,7 @@ var Baobab = require('baobab');
 
 // You can use any data structure that reflects how
 // your application is built
-var store = new Baobab({
+var tree = new Baobab({
   home: {
     feed: {
       isLoading: false,
@@ -12,25 +12,25 @@ var store = new Baobab({
   }
 });
 
-module.exports = store;
+module.exports = tree;
 
 ```
 
-## Big storage
-You can split domains of your store into different modules.
+## Big trees
+You can split domains of your tree into different modules.
 ```js
 var Baobab = require('baobab');
 var homeState = require('./states/home.js');
 var adminState = require('./states/admin.js');
 var profileState = require('./states/profile.js');
 
-var store = new Baobab({
+var tree = new Baobab({
   home: homeState,
   admin: adminState,
   profile: profileState
 });
 
-module.exports = store;
+module.exports = tree;
 ```
 
 *states/home.js*
