@@ -35,5 +35,5 @@ list.select(1).down().right().get(); // 4
 
 two.leftmost().get(); // 'one'
 
-twoCursor.rightmost().get(); // 'five'
+two.rightmost().get(); // 'five'
 ```
