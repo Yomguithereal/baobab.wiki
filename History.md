@@ -1,28 +1,24 @@
 ```js
 var Baobab = require('baobab');
+
 var store = new Baobab({
-  name: 'Maria'
+  todos: []
 }, {
-  maxHistory: 1
+  maxHistory: 1 // Default: 0
 });
 
-baobab.set('name', 'Isabella');
+store.hasHistory(); // false
 
-// On next frame, when update has been committed
-baobab.get('name')
->>> 'Isabella'
-baobab.undo();
-baobab.get('name')
->>> 'Maria'
-```
+store.on('update', function () {
+  
+  store.hasHistory(); // true
+  store.getHistory(); // 
+  
+  store.get(); // { todos: ['foo'] }
+  store.undo();
+  store.get(); // { todos: [] }
 
-*Related Methods*
+});
 
-```js
-// Check whether our tree hold records
-baobab.hasHistory();
->>> true
-
-// Retrieving history records
-baobab.getHistory();
+store.select('todos').push('foo');
 ```
