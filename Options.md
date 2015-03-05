@@ -14,7 +14,9 @@ store.on('update', function () {
   // commit
 });
 
-store.select('todos').push('foo');
+store.select('todos').push('foo'); // Will not trigger event
+store.select('todos').push('bar'); // Will not trigger event
+store.commit(); // Triggers the event synchronously
 ```
 
 #### asynchronous boolean [true]
