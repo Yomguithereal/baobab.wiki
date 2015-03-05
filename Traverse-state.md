@@ -2,7 +2,7 @@
 ```js
 var Baobab = require('baobab');
 
-var store = new Baobab({
+var tree = new Baobab({
   first: {
     second: 'yeah'
   }
@@ -19,7 +19,7 @@ level1.get(); // { first: { second: 'yeah' } }
 
 ```js
 var Baobab = require('baobab');
-var store = new Baobab({
+var tree = new Baobab({
   list: [[1, 2], [3, 4]],
   longList: ['one', 'two', 'three', 'four', 'five']
 });
