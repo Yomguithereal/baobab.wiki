@@ -1,8 +1,8 @@
 ```js
 var Baobab = require('baobab');
 
-// You can use any data structure that reflects how
-// your application is built
+// You can use any data structure that reflects the
+// UI of your application
 var tree = new Baobab({
   home: {
     feed: {
