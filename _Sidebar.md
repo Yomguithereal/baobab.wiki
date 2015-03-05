@@ -13,7 +13,7 @@
 4. [Traverse state](Traverse-state)
 5. [Update state](Update-state)
 6. [Complex updates](Complex-updates)
-7. [Verify state](Verify-state)
+7. [Verify state type](Verify-state-type)
 8. [Register listeners](Register-listeners)
 9. [History](History)
 10. [Validation](Validation)
