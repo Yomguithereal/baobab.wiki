@@ -8,7 +8,7 @@
 ### 2. API
 1. [Create instance](Create-instance)
 2. [Select state](Select-state)
-3. [Traverse state(Traverse-state)
+3. [Traverse state](Traverse-state)
 4. [Get state](Get-state)
 5. [Set state](Set-state)
 6. [Register listeners](Register-listeners)
