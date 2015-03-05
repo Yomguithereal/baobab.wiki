@@ -4,9 +4,13 @@
 *store.js*
 ```js
 var Baobab = require('baobab');
+var React = require('react/addons');
 
 var store = new Baobab({
   todos: []
+}, {
+  shiftReferences: true,
+  mixins: [React.addons.PureRenderMixin]
 });
 
 module.exports = store;
