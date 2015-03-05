@@ -13,4 +13,5 @@
 5. [Register listeners](Register-listeners)
 
 ### 3. Build a React JS app
-1. [The concepts](The-concepts)
+1. [The mixins](The-mixins)
+2. [The concepts](The-concepts)
