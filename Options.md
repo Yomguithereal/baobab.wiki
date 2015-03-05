@@ -104,7 +104,7 @@ var tree = new Baobab({
 ```
 
 # clone
-When you use the `get()` method on cursors, the data retrieved will be cloned. This has a performance hit, but makes sure that you are unable to mutate the data inside the tree. This is more a discipline issue really. You should not mutate state directly, but if you feel paranoid.
+When you use the `get()` method on cursors, the data retrieved will be cloned. This has a performance hit, but makes sure that you are unable to mutate the data inside the tree. This is more a discipline issue really. You should not mutate state directly, but if you feel paranoid, turn on cloning.
 
 ```js
 var Baobab = require('baobab');
