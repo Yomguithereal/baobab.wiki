@@ -13,25 +13,33 @@ store.get(); // { todos: [] }
 
 var addTodo = function (title) {
 
+  // Create the client version of the object
   var todo = {
     id: utils.createId(),
     title: title,
     completed: false,
-    isLoading: true
+    isLoading: true,
+    error: null
   };
   
   // Optimistic update
   store.select('todos').unshift(todo);
 
   // Create a cursor for later update
-  var cursor = store.select('todos', {id: todo.id});
+  var todoCursor = store.select('todos', {id: todo.id});
 
+  // Post the server side version of the object
   return ajax.post('/todos', {
     title: todo.title,
     completed: todo.completed
   })
-  .success(function () {
-    
+  .success(function (todo) {
+    todo.isLoading = false;
+    todoCursor.merge(todo);
+  })
+  .error(function (todo) {
+    todo.isLoading = false;
+    todoCursor.merge(todo);
   });
 };
 
