@@ -5,7 +5,7 @@ It is mainly inspired by functional [zippers](http://clojuredocs.org/clojure.zip
 It can be paired with **React JS** easily through [mixins](The-mixins) to provide a centralized model holding your application's state.
 
 ## Why do I want to use Baobab?
-How we build content for the web browser has changed a lot the last 5 years. In addition to looking at the browser as a document reader, it is now able to run applications built with JavaScript. 
+How we build content for the web browser has changed a lot. In addition to looking at the browser as a document reader, it is now able to run applications built with JavaScript. 
 
 The traditional MVC architecture was based on requesting content from the server (Controller), it grabs data from your database (Model) and creates a new HTML string (View) to pass back to the browser. This pattern has continued to exist when we started building applications. [Backbone JS](http://backbonejs.org/) being one of the first common. Backbone JS works very well for applications that mimics the MVC behavior. Backbone.Collection and Backbone.Model is the **Model**, Backbone.View is the **View** and Backbone.Router is the **Controller** (MVC).
 
