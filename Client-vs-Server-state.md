@@ -60,7 +60,7 @@ events.on('fetchTodos', fetchTodos);
 events.emit('fetchTodos');
 ```
 
-Now, this was an easy one We could easily put UI state, `isPending` and `error`, as properties on the tree and the server state, `todos`, as an other property. But what happens when we try to add a new todo? 
+Now, this was an easy one. We could easily put UI state, `isPending` and `error`, as properties on the tree and the server state, `todos`, as an other property. But what happens when we try to add a new todo? 
 
 The todos being fetched now has the structure: `{ id: '123', title: 'foo', completed: false }`. We have to add some more properties to indicate if it is pending or has an error.
 
