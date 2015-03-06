@@ -28,16 +28,22 @@ Let us start with our fetching of todos:
 var tree = require('./tree.js');
 var ajax = require('ajax'); // Some promise based ajax API
 module.exports = function() {
-  tree.set('isPending', true);
-  tree.set('error', null);
+  tree.merge({
+    isPending: true,
+    error: null
+  });
   return ajax.get('/todos')
     .success(function (todos) {
-      tree.set('todos', todos);
-      tree.set('isPending', false);
+      tree.merge({
+        todos: todos,
+        isPending: false
+      });
     })
     .error(function (error) {
-      tree.set('error', error);
-      tree.set('isPending', false);
+      tree.merge({
+        error: error,
+        isPending: false
+      });
     });
 };
 ```
