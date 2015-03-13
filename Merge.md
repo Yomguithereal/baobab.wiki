@@ -14,7 +14,7 @@ tree.select('user').merge({ age: 30, likes: 'apples'});
 
 // On update event
 tree.select('user').get();
->>> { name: 'Bob', likes: 'apples', settings: { foo: 'bar' } }
+>>> { name: 'Bob', age: 30, likes: 'apples', settings: { foo: 'bar' } }
 
 ```
 **Note!** The merge method will only do a shallow merge.
