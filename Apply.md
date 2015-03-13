@@ -24,3 +24,13 @@ tree.select('user').apply(function (user) {
   return user;
 });
 ```
+
+// On update event
+tree.select('todos', 'items').get();
+>>> [{title: 'foo'}]
+
+tree.select('todos', 'isLoading').get();
+>>> true
+
+tree.select('user').get();
+>>> { name: 'Bob', age: 32 }
