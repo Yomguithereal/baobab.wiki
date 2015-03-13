@@ -7,5 +7,9 @@ var tree = new Baobab({
   }
 });
 
-tree.select('todos').set('isLoading', true);
+tree.select('user').set('name', 'Danny');
+
+// On update
+tree.select('user').get();
+>>> { name: 'Danny' }
 ```
