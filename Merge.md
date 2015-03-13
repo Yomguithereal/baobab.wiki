@@ -16,6 +16,6 @@ tree.select('user').merge({ age: 30, likes: 'apples'});
 // The following change:
 tree.select('user').merge({ age: 30, settings: {show: 'something'}});
 
-// Will result in. {foo: 'bar'} is now gone:
+// Will override the complete settings object, not merge:
 tree.select('user').get(); // { name: 'Bob', settings: {show: 'something'} }
 ```
