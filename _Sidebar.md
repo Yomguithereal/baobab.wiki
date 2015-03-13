@@ -26,7 +26,11 @@
 4. [Business logic](Business-logic)
 5. [Scaling](Scaling)
 
-### 4. Complex issues (WIP)
+### 4. Angular practices
+1. [Declare the tree on a factory](Declare-the-tree-on-a-factory)
+2. [Expose a local state to views](Expose-a-local-state-to-views)
+
+### 5. Complex issues (WIP)
 1. [Defining a tree](Defining-a-tree)
 2. [Client vs Server state](Client-vs-Server-state)
 3. [Isomorphic app](Isomorphic-app)
