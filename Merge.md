@@ -12,14 +12,15 @@ var tree = new Baobab({
 
 tree.select('user').merge({ age: 30, likes: 'apples'});
 
+// On update event
 tree.select('user').get();
 >>> { name: 'Bob', likes: 'apples', settings: { foo: 'bar' } }
 
-// Note! The merge method will only do a *shallow merge*. 
+// Note! The merge method will only do a shallow merge. 
 // The following change:
 tree.select('user').merge({ age: 30, settings: {show: 'something'}});
 
-// Will override the complete settings object, not merge:
+// On update event. Will override the complete settings object, not merge:
 tree.select('user', 'settings').get(); 
 >>> {show: 'something'}
 ```
