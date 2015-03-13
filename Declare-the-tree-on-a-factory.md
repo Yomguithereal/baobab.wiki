@@ -5,8 +5,8 @@ angular.module('myApp')
   .factory('AppState', function($rootScope) {
   
   var initialState = {
-    foos: [],
-    bars: []
+    foos: [1, 2, 3],
+    bars: ['a', 'b']
   };
 
   var config = {
