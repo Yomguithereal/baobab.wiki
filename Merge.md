@@ -20,5 +20,6 @@ tree.select('user').get();
 tree.select('user').merge({ age: 30, settings: {show: 'something'}});
 
 // Will override the complete settings object, not merge:
-tree.select('user', 'settings').get(); // {show: 'something'}
+tree.select('user', 'settings').get(); 
+>>> {show: 'something'}
 ```
