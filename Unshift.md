@@ -7,5 +7,7 @@ var tree = new Baobab({
 
 tree.select('items').unshift('bar');
 
-tree.select('items').get(); // ['bar', 'foo']
+// On update event
+tree.select('items').get();
+>>> ['bar', 'foo']
 ```
