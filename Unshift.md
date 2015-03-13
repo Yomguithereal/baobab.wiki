@@ -2,11 +2,10 @@
 var Baobab = require('baobab');
 
 var tree = new Baobab({
-  todos: {
-    items: [],
-    isLoading: false,
-  }
+  items: ['foo']
 });
 
-tree.select('todos', 'items').unshift({title: 'bar'});
+tree.select('items').unshift('bar');
+
+tree.select('items').get(); // ['bar', 'foo']
 ```
