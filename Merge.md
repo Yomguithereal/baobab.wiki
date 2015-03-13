@@ -12,7 +12,9 @@ var tree = new Baobab({
 
 tree.select('user').merge({ age: 30, likes: 'apples'});
 
-// **Note!** The merge method will only do a *shallow merge*. 
+tree.select('user').get(); { name: 'Bob', likes: 'apples', settings: { foo: 'bar' } }
+
+// Note! The merge method will only do a *shallow merge*. 
 // The following change:
 tree.select('user').merge({ age: 30, settings: {show: 'something'}});
 
