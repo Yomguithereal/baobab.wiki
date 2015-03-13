@@ -23,7 +23,6 @@ tree.select('user').apply(function (user) {
   user.age = 32;
   return user;
 });
-```
 
 // On update event
 tree.select('todos', 'items').get();
@@ -34,3 +33,4 @@ tree.select('todos', 'isLoading').get();
 
 tree.select('user').get();
 >>> { name: 'Bob', age: 32 }
+```
