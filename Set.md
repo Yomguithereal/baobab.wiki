@@ -9,7 +9,7 @@ var tree = new Baobab({
 
 tree.select('user').set('name', 'Danny');
 
-// On update
+// On update event
 tree.select('user').get();
 >>> { name: 'Danny' }
 ```
