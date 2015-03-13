@@ -11,7 +11,7 @@
 2. [Select state](Select-state)
 3. [Get state](Get-state)
 4. [Traverse state](Traverse-state)
-5. [Update state](Update-state)
+5. Update state
   - [Edit](Edit)
   - [Apply](Apply)
   - [Set](Set)
