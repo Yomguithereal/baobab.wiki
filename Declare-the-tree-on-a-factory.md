@@ -22,12 +22,12 @@ angular.module('myApp')
   // Trigger angular dirty checking
   // so that the views are rendered
   // every time the tree updates
-  state.on('update', function () {
+  tree.on('update', function () {
     setTimeout(function () {
       $rootScope.$apply();
     }, 0);
   });
 
-  return state;
+  return tree;
 });
 ```
