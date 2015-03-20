@@ -32,6 +32,7 @@
 3. [The concepts](The-concepts)
 4. [Business logic](Business-logic)
 5. [Scaling](Scaling)
+6. [Testing](Testing-react)
 
 ### 4. Angular practices
 1. [Declare the tree on a factory](Declare-the-tree-on-a-factory)
