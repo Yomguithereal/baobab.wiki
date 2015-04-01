@@ -5,7 +5,7 @@ First of all you might consider not doing this. It is very unlikely that somethi
 If you do want to update on each keypress though, you have to commit the change, unless you have set `asynchronous: false` in your options.
 
 ```jsx
-var tree = new Boabab({
+var tree = new Baobab({
   inputValue: null
 });
 
