@@ -16,7 +16,7 @@ var Input = React.createClass({
   },
   onChange: function(event) {
     this.cursors.value.edit(event.target.value);
-    store.commit();
+    tree.commit(); // synchronous commit to tree
   },
   render: function() {
     return <input onChange={this.onChange} value={this.state.cursors.value} />;
