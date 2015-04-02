@@ -17,8 +17,8 @@ module.exports = tree;
 
 *events.js*
 ```js
-var Emmet = require('emmet');
-module.exports = new Emmet();
+var Emmett = require('emmett');
+module.exports = new Emmett();
 ```
 
 Let us start with our fetching of todos:
