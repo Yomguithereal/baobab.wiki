@@ -43,7 +43,8 @@ var Todos = React.createClass({
   updateTitle: function (event) {
     this.setState({title: event.target.value});
   },
-  addTodo: function () {
+  addTodo: function (e) {
+    e.preventDefault();
     events.emit('addTodo', this.state.title);
     this.setState({title: ''});
   },
@@ -55,7 +56,7 @@ var Todos = React.createClass({
   render: function () {
     return (
       <div>
-        <form ng-submit={this.addTodo}>
+        <form onSubmit={this.addTodo}>
           <input type="text" value={this.state.title} onChange={this.updateTitle}/>
         </form>
         <ul>
