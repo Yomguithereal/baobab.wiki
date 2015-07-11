@@ -15,5 +15,6 @@ tree.splice(['languages', 'google'], [1, 1]);
 
 // On update event
 tree.get();
->>> { colors: [ 'blue', 'green' ], languages: { google: [ 'js' ], microsoft: [ 'js', 'typescript' ] } }
+>>> { colors: [ 'blue', 'green' ],
+>>>  languages: { google: [ 'js' ], microsoft: [ 'js', 'typescript' ] } }
 ```
