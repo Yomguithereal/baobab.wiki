@@ -15,6 +15,7 @@
   - [Edit](Edit)
   - [Apply](Apply)
   - [Set](Set)
+  - [Unset](Unset)
   - [Merge](Merge)
   - [Push](Push)
   - [Unshift](Unshift)
