@@ -18,7 +18,7 @@
   - [Merge](Merge)
   - [Push](Push)
   - [Unshift](Unshift)
-  - [Remove](Remove)
+  - [Splice](Splice)
 6. [Complex updates](Complex-updates)
 7. [Verify state type](Verify-state-type)
 8. [Register listeners](Register-listeners)
