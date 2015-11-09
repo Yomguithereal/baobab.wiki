@@ -1,3 +1,5 @@
+**EDIT**: This wiki is outdated and mostly refers to the V1 of the library. So beware, reader...
+
 ## Why do I want to use Baobab?
 How we build content for the web browser has changed a lot. In addition to looking at the browser as a document reader, it is now able to run applications built with JavaScript. 
 
