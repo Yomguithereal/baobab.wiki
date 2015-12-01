@@ -11,7 +11,7 @@ var tree = new Baobab({
 
 // Grabbing existing todos from server
 tree.set('isLoading', true);
-fetch('/todos', function (todos) {
+ajax.fetch('/todos', function (todos) {
   tree.select('todos').edit(todos);
   tree.set('isLoading', false);
 });
